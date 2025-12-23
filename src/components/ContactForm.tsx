@@ -22,23 +22,46 @@ const ContactForm = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      // Seu link do Formspree já configurado
+      const response = await fetch("https://formspree.io/f/xnjadaza", { 
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    toast({
-      title: "Mensagem enviada com sucesso!",
-      description: "Em breve entraremos em contato com você.",
-    });
-
-    setFormData({ name: "", email: "", phone: "" });
-    setIsSubmitting(false);
+      if (response.ok) {
+        toast({
+          title: "Sucesso!",
+          description: "Mensagem enviada! Entraremos em contato em breve.",
+        });
+        // Limpa os campos após o envio
+        setFormData({ name: "", email: "", phone: "" });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Erro",
+          description: "Não foi possível enviar. Tente novamente.",
+        });
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Erro de conexão",
+        description: "Verifique sua internet e tente novamente.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <section id="contact" className="py-24 bg-cream-dark">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Form Side */}
+          {/* Lado do Formulário */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -108,7 +131,7 @@ const ContactForm = () => {
             </form>
           </motion.div>
 
-          {/* Info Side */}
+          {/* Lado das Informações (Endereço e Mapa) */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -116,7 +139,7 @@ const ContactForm = () => {
             transition={{ duration: 0.6 }}
             className="space-y-8"
           >
-            {/* Contact Info Cards */}
+            {/* Cards de Contato */}
             <div className="bg-card rounded-2xl p-8 shadow-soft border border-border">
               <h3 className="font-display text-xl font-semibold text-foreground mb-6">
                 Informações de Contato
@@ -145,7 +168,7 @@ const ContactForm = () => {
                   <div>
                     <div className="font-medium text-foreground mb-1">E-mail</div>
                     <a
-                      href="mailto:contato@vilasonia.com.br"
+                      href="devopsdavid7@gmail.com"
                       className="text-muted-foreground hover:text-accent transition-colors"
                     >
                       contato@vilasonia.com.br
@@ -169,16 +192,16 @@ const ContactForm = () => {
               </div>
             </div>
 
-            {/* Map Preview */}
+            {/* Preview do Mapa */}
             <a
-              href="https://www.google.com/maps/search/Rua+Professor+Francisco+Morato+Vila+Sonia+Sao+Paulo"
+              href="https://www.google.com/maps/place/Av.+Prof.+Francisco+Morato,+1500+-+Butant%C3%A3,+S%C3%A3o+Paulo+-+SP"
               target="_blank"
               rel="noopener noreferrer"
               className="block bg-card rounded-2xl overflow-hidden shadow-soft border border-border group"
             >
               <div className="aspect-video bg-secondary relative">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.1234567890123!2d-46.7456789!3d-23.5987654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmlsYSBTw7RuaWEsIFPDo28gUGF1bG8!5e0!3m2!1spt-BR!2sbr!4v1234567890123"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.7865672802613!2d-46.72149092376286!3d-23.57608146213075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5696122d6451%3A0x6b84013149479b18!2sAv.%20Prof.%20Francisco%20Morato%2C%201500%20-%20Butant%C3%A3%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2005512-100!5e0!3m2!1spt-BR!2sbr!4v1709123456789!5m2!1spt-BR!2sbr"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
